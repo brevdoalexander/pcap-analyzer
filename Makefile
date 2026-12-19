@@ -34,3 +34,21 @@ sanitize: | build
 	$(CC) $(WARN) $(SAN) $(SAN_LDFLAGS) src/*.c -o build/check-analyzer
 	./build/check-decoder
 	sh tests/cli.sh ./build/check-analyzer
+
+.PHONY: report
+report:
+	$(MAKE) clean
+	$(MAKE) all build/decoder-test
+	@set -e; \
+	output="docs/check-$$(uname -s).txt"; \
+	{ \
+		date -u '+%Y-%m-%d %H:%M:%S UTC'; \
+		uname -srm; \
+		$(CC) --version | head -n 1; \
+		./build/decoder-test; \
+		sh tests/cli.sh ./pcap-analyzer; \
+		echo './pcap-analyzer --summary examples/demo.pcap'; \
+		./pcap-analyzer --summary examples/demo.pcap; \
+	} > build/report.txt; \
+	mv build/report.txt "$$output"; \
+	cat "$$output"
