@@ -1,0 +1,7 @@
+/build/
+/pcap-analyzer
+*.dSYM/
+.DS_Store
+*.pcap
+!examples/*.pcap
+*.pcapng
