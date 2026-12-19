@@ -10,7 +10,8 @@
 enum { GLOBAL_SIZE = 24, RECORD_SIZE = 16 };
 
 static uint16_t field16(const Capture *c, const uint8_t *p) {
-    return c->little ? (uint16_t)((uint16_t)p[1] << 8 | p[0]) : be16(p);
+    if (!c->little) return be16(p);
+    return (uint16_t)((uint16_t)p[1] << 8 | p[0]);
 }
 
 static uint32_t field32(const Capture *c, const uint8_t *p) {
