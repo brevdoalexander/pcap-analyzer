@@ -1,0 +1,9 @@
+2026-12-19 20:15:46 UTC
+Linux 6.18.64 x86_64
+cc (Debian 14.2.0-19) 14.2.0
+PASS  decoder: IPv4, IPv6, VLAN, fragments and 132 capture boundaries
+PASS  CLI: 36 runs
+./pcap-analyzer --summary examples/demo.pcap
+File: records=7 truncated=0 malformed=0 incomplete=0
+Selected: packets=7 bytes=446 IPv4=4 IPv6=3 fragments=0
+TCP=2 UDP=2 ICMP=1 ICMPv6=2 OTHER=0
